@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazaar Flips</title>
+<meta name="description" content="Live Hypixel SkyBlock bazaar flips: what to buy-order, what to sell-offer, and your running flips.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2300B7EB'/%3E%3Crect x='3' y='9' width='3' height='4' fill='%23000'/%3E%3Crect x='7' y='6' width='3' height='7' fill='%23000'/%3E%3Crect x='11' y='3' width='3' height='10' fill='%23000'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 4H3v10" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <nav class="pivots" role="tablist" aria-label="Flip views">
+      <button role="tab" class="pivot" data-view="best" aria-selected="true">best now</button>
+      <button role="tab" class="pivot" data-view="fast" aria-selected="false">fast fill</button>
+      <button role="tab" class="pivot" data-view="big" aria-selected="false">big ticket</button>
+      <button role="tab" class="pivot" data-view="running" aria-selected="false">running <span class="pivot-count" id="runCount">0</span></button>
+    </nav>
+
+    <div class="status">
+      <label class="purse">
+        <span class="status-label">purse</span>
+        <input id="purse" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Your purse in coins">
+      </label>
+      <div class="stat"><span class="status-label">free</span><b id="freeCoins">–</b></div>
+      <div class="stat"><span class="status-label">in orders</span><b id="locked">0</b></div>
+      <div class="stat"><span class="status-label">expected</span><b id="expected" class="pos">+0</b></div>
+      <div class="stat"><span class="status-label">made</span><b id="made">0</b></div>
+      <label class="search">
+        <span class="status-label">find</span>
+        <input id="search" type="search" placeholder="item name" autocomplete="off" spellcheck="false" aria-label="Find an item">
+      </label>
+      <button class="alert-btn" id="runAlert" data-view-go="running" hidden></button>
+      <div class="live">
+        <button class="ghost-btn" id="refresh" title="Refresh now (R)"><svg><use href="#i-refresh"/></svg><span id="liveText">loading…</span></button>
+        <button class="ghost-btn" id="settingsBtn" aria-expanded="false" aria-controls="settings">settings</button>
+      </div>
+    </div>
+
+    <div class="settings" id="settings" hidden>
+      <label>sales tax
+        <select id="tax">
+          <option value="0.0125">1.25% (default)</option>
+          <option value="0.01125">1.125% (Bazaar Flipper I)</option>
+          <option value="0.01">1% (Bazaar Flipper II)</option>
+        </select>
+      </label>
+      <label>orders fill within
+        <select id="maxFill">
+          <option value="3600">1 hour</option>
+          <option value="10800">3 hours</option>
+          <option value="21600">6 hours</option>
+          <option value="86400">1 day</option>
+        </select>
+      </label>
+      <label>min. sold per week
+        <select id="minVol">
+          <option value="1000">1,000</option>
+          <option value="5000">5,000</option>
+          <option value="20000">20,000</option>
+          <option value="100000">100,000</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="showManip"> show manipulated items</label>
+      <p class="settings-note">Prices come from Coflnet's live bazaar feed. Profit is after tax, and every figure is an estimate.</p>
+    </div>
+
+    <p class="legend" aria-label="Tile colour legend">
+      <span><i class="sw sw-fast"></i>buy order fills in under 30 min</span>
+      <span><i class="sw sw-mid"></i>under 2 h</span>
+      <span><i class="sw sw-slow"></i>longer</span>
+    </p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="view" class="view" aria-live="polite"></div>
+  </main>
+
+  <footer class="foot">
+    data from <a href="https://sky.coflnet.com/api/index.html" target="_blank" rel="noopener">Coflnet SkyApi</a> · estimates, not guarantees · keys: <kbd>1</kbd>–<kbd>4</kbd> views, <kbd>R</kbd> refresh, <kbd>/</kbd> find
+  </footer>
+</div>
+
+<aside class="detail" id="detail" aria-hidden="true" aria-labelledby="detailName">
+  <div class="detail-in" id="detailBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

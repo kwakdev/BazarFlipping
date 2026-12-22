@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T18:54:30.288453+00:00",
+  "title": "Design System: Bazaar Flip Tracker",
+  "extensions": {
+    "colorMeta": {
+      "black": {
+        "role": "neutral",
+        "displayName": "Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#4d4d4d",
+          "#808080",
+          "#b3b3b3",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#4d4d4d",
+          "#808080",
+          "#b3b3b3",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim Grey",
+        "canonical": "#8a8a8a",
+        "tonalRamp": [
+          "#222222",
+          "#3e3e3e",
+          "#5a5a5a",
+          "#757575",
+          "#8a8a8a",
+          "#adadad",
+          "#d0d0d0",
+          "#ededed"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Grey",
+        "canonical": "#757575",
+        "tonalRamp": [
+          "#1d1d1d",
+          "#353535",
+          "#4c4c4c",
+          "#636363",
+          "#757575",
+          "#9e9e9e",
+          "#c8c8c8",
+          "#eaeaea"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#262626",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#111111",
+          "#191919",
+          "#202020",
+          "#262626",
+          "#676767",
+          "#a8a8a8",
+          "#dedede"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#050505",
+          "#090909",
+          "#0d0d0d",
+          "#111111",
+          "#141414",
+          "#5a5a5a",
+          "#a1a1a1",
+          "#dcdcdc"
+        ]
+      },
+      "plate-2": {
+        "role": "neutral",
+        "displayName": "Plate Two",
+        "canonical": "#1e1e1e",
+        "tonalRamp": [
+          "#080808",
+          "#0d0d0d",
+          "#141414",
+          "#1a1a1a",
+          "#1e1e1e",
+          "#626262",
+          "#a5a5a5",
+          "#dddddd"
+        ]
+      },
+      "cyan": {
+        "role": "primary",
+        "displayName": "Live Cyan",
+        "canonical": "#00b7eb",
+        "tonalRamp": [
+          "#002e3b",
+          "#00526a",
+          "#007799",
+          "#009cc8",
+          "#00b7eb",
+          "#4ccdf1",
+          "#99e2f7",
+          "#d9f4fc"
+        ]
+      },
+      "magenta": {
+        "role": "secondary",
+        "displayName": "Mid Magenta",
+        "canonical": "#e3008c",
+        "tonalRamp": [
+          "#390023",
+          "#66003f",
+          "#94005b",
+          "#c10077",
+          "#e3008c",
+          "#eb4cae",
+          "#f499d1",
+          "#fbd9ee"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Fast Lime",
+        "canonical": "#9bcb1c",
+        "tonalRamp": [
+          "#273307",
+          "#465b0d",
+          "#658412",
+          "#84ad18",
+          "#9bcb1c",
+          "#b9db60",
+          "#d7eaa4",
+          "#f0f7dd"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Alert Amber",
+        "canonical": "#f09609",
+        "tonalRamp": [
+          "#3c2602",
+          "#6c4404",
+          "#9c6206",
+          "#cc8008",
+          "#f09609",
+          "#f4b653",
+          "#f9d59d",
+          "#fdefda"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "pivot-active": {
+        "displayName": "Pivot active",
+        "purpose": "Selected view name in the top navigation."
+      },
+      "pivot": {
+        "displayName": "Pivot",
+        "purpose": "Unselected view names, faint grey."
+      },
+      "display-price": {
+        "displayName": "Display price",
+        "purpose": "Hero buy and sell prices."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Hero item name; section heads at weight 200."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Small-tile item names, two-line clamp."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Prices and stats the player types into the game."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, price keys and captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pane-cast",
+        "value": "-24px 0 48px rgba(0,0,0,.6)",
+        "purpose": "Only on the open detail pane."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Expo-out ease for all state transitions, pane and toast slides, and the tile flip."
+      },
+      {
+        "name": "tile-flip",
+        "value": "0.7s rotateX 0 -> -84deg -> 84deg -> 0, perspective 900px",
+        "purpose": "Live-tile flip when a tile's price changes on refresh."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "1.4s ease-in-out infinite alternate, opacity .55 -> 1",
+        "purpose": "Loading skeleton blocks."
+      },
+      {
+        "name": "tile-press",
+        "value": "0.18s perspective(700px) rotateX(3deg) scale(.985)",
+        "purpose": "Tile pressed state."
+      },
+      {
+        "name": "pane-slide",
+        "value": "0.45s translateX",
+        "purpose": "Detail pane entry from the right."
+      },
+      {
+        "name": "toast-slide",
+        "value": "0.4s translateY",
+        "purpose": "Toast entry from the bottom; visibility hidden while idle."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations .01ms",
+        "purpose": "prefers-reduced-motion collapses all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wall-4",
+        "value": "1280px"
+      },
+      {
+        "name": "wall-2",
+        "value": "980px"
+      },
+      {
+        "name": "single",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero Tile",
+      "kind": "card",
+      "refersTo": "tile-hero",
+      "description": "The single best affordable flip: cyan, 2x3 cells, poster-size copyable prices.",
+      "html": "<article class=\"ds-tile-hero\"><div class=\"ds-dots\"></div><h2 class=\"ds-hero-name\">ice cold i (book)</h2><button class=\"ds-price-hero\"><span class=\"ds-k\">buy order at</span><span class=\"ds-v\">4,295,460.9</span></button><button class=\"ds-price-hero\"><span class=\"ds-k\">sell offer at</span><span class=\"ds-v\">4,899,998.2</span></button></article>",
+      "css": ".ds-tile-hero{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;position:relative;background:var(--cyan,#00b7eb);color:#000;padding:26px 28px 24px;width:520px;display:flex;flex-direction:column;gap:6px}.ds-dots{position:absolute;top:20px;right:22px;width:96px;height:64px;background-image:radial-gradient(rgba(0,0,0,.45) 1.2px,transparent 1.4px);background-size:9px 9px}.ds-hero-name{margin:0 0 18px;font-weight:300;font-size:52px;line-height:1;letter-spacing:-.025em;text-transform:lowercase}.ds-price-hero{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;padding:6px 10px;margin:0 -10px;transition:background .15s}.ds-price-hero:hover{background:rgba(0,0,0,.16)}.ds-price-hero:focus-visible{outline:2px solid #000;outline-offset:2px}.ds-price-hero .ds-k{font-size:15px;opacity:.8}.ds-price-hero .ds-v{font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-.03em}"
+    },
+    {
+      "name": "Small Tile",
+      "kind": "card",
+      "refersTo": "tile-mid",
+      "description": "Ranks 2-10, coloured by fill speed (lime, magenta, plate-2).",
+      "html": "<article class=\"ds-tile ds-mid\"><h3 class=\"ds-t-name\">blue ring</h3><p class=\"ds-sub\">fills ~2 h</p><button class=\"ds-price\"><span class=\"ds-k\">buy order at</span><span class=\"ds-v\">120,669.1</span></button><button class=\"ds-price\"><span class=\"ds-k\">sell offer at</span><span class=\"ds-v\">170,689.9</span></button><div class=\"ds-foot\"><b>+47,887</b><span>x248 = +11.9M</span></div></article>",
+      "css": ".ds-tile{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;width:240px;min-height:196px;padding:16px 16px 14px;display:flex;flex-direction:column;transition:filter .18s,transform .18s cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-tile:hover{filter:brightness(1.08)}.ds-tile:active{transform:perspective(700px) rotateX(3deg) scale(.985)}.ds-mid{background:var(--magenta,#e3008c);color:#fff}.ds-t-name{margin:0;font-weight:300;font-size:22px;line-height:1.08;letter-spacing:-.01em;text-transform:lowercase}.ds-sub{margin:0 0 10px;font-size:13px;opacity:.78}.ds-price{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;padding:3px 6px;margin:0 -6px;transition:background .15s}.ds-price:hover{background:rgba(0,0,0,.16)}.ds-price:focus-visible{outline:2px solid #00b7eb;outline-offset:2px}.ds-price .ds-k{font-size:12px;opacity:.75}.ds-price .ds-v{font-weight:700;font-size:19px;letter-spacing:-.01em}.ds-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:8px}.ds-foot b{font-size:18px}.ds-foot span{font-size:13px;opacity:.8}"
+    },
+    {
+      "name": "Act Button",
+      "kind": "button",
+      "refersTo": "button-act",
+      "description": "Default square action; inverts on hover.",
+      "html": "<button class=\"ds-act\">track this flip</button>",
+      "css": ".ds-act{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;height:44px;padding:0 16px;background:#000;color:#fff;border:0;font-size:16px;font-weight:500;cursor:pointer;transition:background .15s,color .15s}.ds-act:hover{background:#fff;color:#000}.ds-act:focus-visible{outline:2px solid #00b7eb;outline-offset:2px}"
+    },
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "The one primary action in a card, pane or notice.",
+      "html": "<button class=\"ds-go\">copy buy price</button>",
+      "css": ".ds-go{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;height:40px;padding:0 14px;background:var(--cyan,#00b7eb);color:#000;border:0;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s}.ds-go:hover{background:#fff}.ds-go:focus-visible{outline:2px solid #00b7eb;outline-offset:2px}"
+    },
+    {
+      "name": "Alert Button",
+      "kind": "button",
+      "refersTo": "button-alert",
+      "description": "Status-line button shown only when running flips need action; opens the running view.",
+      "html": "<button class=\"ds-alert\">2 need action</button>",
+      "css": ".ds-alert{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;height:36px;padding:0 14px;background:var(--amber,#f09609);color:#000;border:0;font-size:15px;font-weight:600;cursor:pointer}.ds-alert:hover{background:#fff}.ds-alert:focus-visible{outline:2px solid #00b7eb;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet utility control (refresh, settings).",
+      "html": "<button class=\"ds-ghost\">settings</button>",
+      "css": ".ds-ghost{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;height:36px;padding:0 12px;background:transparent;border:1px solid #333;color:#8a8a8a;font-size:14px;cursor:pointer;transition:color .2s,border-color .2s}.ds-ghost:hover{color:#fff;border-color:#fff}.ds-ghost:focus-visible{outline:2px solid #00b7eb;outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Purse, search and quantity inputs.",
+      "html": "<label class=\"ds-field\"><span>purse</span><input value=\"30,000,000\"></label>",
+      "css": ".ds-field{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:2px;font-size:12px;color:#8a8a8a}.ds-field input{font:inherit;background:#141414;color:#fff;border:1px solid #333;border-radius:0;height:36px;padding:0 10px;font-size:20px;font-weight:600;width:170px;transition:border-color .2s}.ds-field input:hover{border-color:#555}.ds-field input:focus{outline:none;border-color:#00b7eb}"
+    },
+    {
+      "name": "Pivot Navigation",
+      "kind": "nav",
+      "refersTo": "pivot-active",
+      "description": "View names as giant lowercase tabs.",
+      "html": "<nav class=\"ds-pivots\"><button class=\"ds-pivot\" aria-selected=\"true\">best now</button><button class=\"ds-pivot\">fast fill</button><button class=\"ds-pivot\">running <span class=\"ds-count\">2</span></button></nav>",
+      "css": ".ds-pivots{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;gap:32px;align-items:baseline;white-space:nowrap;background:#000;padding:12px}.ds-pivot{font:inherit;background:none;border:0;cursor:pointer;font-weight:200;font-size:48px;line-height:1;letter-spacing:-.025em;color:#757575;transition:color .25s cubic-bezier(.16,1,.3,1)}.ds-pivot:hover{color:#9a9a9a}.ds-pivot[aria-selected=true]{color:#fff;font-size:72px;letter-spacing:-.035em}.ds-pivot:focus-visible{outline:2px solid #00b7eb;outline-offset:2px}.ds-count{font-weight:300}"
+    },
+    {
+      "name": "Flip Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "One row of the 'more flips' list.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-sw\"></span><span class=\"ds-r-name\">control switch</span><b class=\"ds-r-v\">47,958.6</b><b class=\"ds-r-p\">+39,543</b></div>",
+      "css": ".ds-row{font-family:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:12px 1fr auto 90px;gap:16px;align-items:center;background:#141414;color:#fff;min-height:50px;padding:0 14px 0 16px;cursor:pointer;transition:background .15s}.ds-row:hover{background:#1c1c1c}.ds-sw{width:12px;height:12px;background:#e3008c}.ds-r-name{font-size:16px;text-transform:lowercase}.ds-r-v{font-size:16px}.ds-r-p{color:#9bcb1c;font-weight:600;text-align:right}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Tile Wall",
+    "overview": "A Metro typographic tile world on pure black. Navigation is type: giant lowercase pivot words run across the top, the selected one larger and white, the rest dim, the row bleeding off the right edge as a Metro panorama. Below, flat saturated tiles carry the decision; the best flip is a cyan hero tile two columns wide and three rows tall with the buy-order price at poster size. Everything else steps down in weight and colour, never in ornament.\n\nThe density is an alt-tab instrument: a single desktop viewport (1440 to 1920 wide) holds the whole decision, and every price is a button that copies itself. Surfaces are flat colour planes with square corners; depth appears only as motion (the rotateX tile flip when a price changes) and as the one diffuse shadow under the slide-in detail pane.\n\nLight weights (200 to 300) carry names and headings; heavy weights (600 to 700) carry the numbers a player types into the game. All numerals are tabular.",
+    "keyCharacteristics": [
+      "Pure black ground, flat colour tiles, zero radius, no gradients or bevels.",
+      "Lowercase light grotesk for names and navigation; bold tabular figures for prices.",
+      "Tile colour encodes buy-order fill speed: lime under 30 min, magenta under 2 h, dark plate longer.",
+      "Cyan is the hero, the primary action and every live, selected, copied or focused state.",
+      "Live tiles flip on rotateX when their price changes, with the old price struck through for one cycle."
+    ],
+    "rules": [
+      {
+        "name": "The Cyan Owns Now Rule",
+        "body": "Cyan marks the one thing to act on or the state that is live: the hero, the go action, focus, copied, selected. Never use it as a decorative category colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Speed Is Colour Rule",
+        "body": "Small-tile colour is assigned by buy-order fill time (lime, magenta, plate), and the legend states the mapping. Do not reassign tile colours by any other measure on the same wall.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Names Rule",
+        "body": "Item names, pivots and section heads render lowercase. Labels stay in sentence-style lowercase too; nothing is set in uppercase tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Words, Heavy Numbers Rule",
+        "body": "Words sit at 200 to 400; a number the player types into the game sits at 600 to 700.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flip Is The Depth Rule",
+        "body": "The 3D vocabulary is motion: `rotateX` flip over 0.7s with the expo-out ease when a tile's price changes, and a 3deg tilt with 0.985 scale while a tile is pressed. Tiles never carry static shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every surface flat and square: colour planes with 0px radius.",
+      "Do use cyan for the one thing to act on and for live, selected, copied and focus states.",
+      "Do colour small tiles by fill speed (lime under 30 min, magenta under 2 h, plate-2 longer) and show the legend.",
+      "Do set names lowercase at 200 to 300 and prices bold and tabular.",
+      "Do make every price a one-click copy button.",
+      "Do animate price changes with the rotateX tile flip and strike the old price for one cycle."
+    ],
+    "donts": [
+      "Don't add gradients, bevels, rounded corners or static drop shadows to tiles.",
+      "Don't use the dot-matrix texture anywhere but the hero tile corner.",
+      "Don't use amber for anything other than states that need the player's attention.",
+      "Don't set labels in uppercase tracking."
+    ]
+  }
+}
